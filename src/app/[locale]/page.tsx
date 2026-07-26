@@ -23,7 +23,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             loop 
             muted 
             playsInline 
-            className="object-cover w-full h-full opacity-90 md:opacity-100 object-center"
+            className={`object-cover w-full h-full opacity-90 md:opacity-100 object-center transition-transform duration-700 ${locale === "en" ? "-scale-x-100" : ""}`}
           />
           <div className="absolute inset-0 bg-gradient-to-br from-brand-teal/7 to-transparent backdrop-blur-[2px]" />
           <div className={`absolute inset-0 bg-gradient-to-${locale === "ar" ? "l" : "r"} from-brand-cream via-brand-cream/80 to-transparent`} />

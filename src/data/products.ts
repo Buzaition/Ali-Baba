@@ -385,7 +385,7 @@ export const categories = [
     id: "eastern-sweets",
     nameAr: "حلويات شرقية",
     nameEn: "Eastern Sweets",
-    image: "/assets/gallery/store-dessert-counter.png",
+    image: "/assets/categories/eastern_sweets.jpg",
     descriptionAr: "تشكيلة من أفضل الحلويات الشرقية الأصيلة.",
     descriptionEn: "A selection of the best authentic Eastern sweets."
   },
@@ -393,7 +393,7 @@ export const categories = [
     id: "western-sweets",
     nameAr: "حلويات غربية",
     nameEn: "Western Sweets",
-    image: "/assets/offers/offer-chocolate-cake.png",
+    image: "/assets/categories/western_sweets.jpg",
     descriptionAr: "تشكيلة فاخرة من التورت والجاتوه والحلويات الغربية.",
     descriptionEn: "A premium selection of cakes, gateaux, and Western sweets."
   },
@@ -401,7 +401,7 @@ export const categories = [
     id: "kahk-and-biscuits",
     nameAr: "كحك وبسكوت",
     nameEn: "Kahk & Biscuits",
-    image: "/assets/gallery/store-dessert-counter.png",
+    image: "/assets/categories/kahk_biscuits.jpg",
     descriptionAr: "كحك العيد والبسكويت بأنواعه بمذاق بيتي أصيل.",
     descriptionEn: "Eid Kahk and biscuits with an authentic homemade taste."
   },
@@ -409,7 +409,7 @@ export const categories = [
     id: "tortes-and-cakes",
     nameAr: "تورت وكيك",
     nameEn: "Tortes & Cakes",
-    image: "/assets/offers/offer-chocolate-cake.png",
+    image: "/assets/products/black_forest.jpg",
     descriptionAr: "للمناسبات السعيدة، نقدم تورت وكيك بتصميمات وطعم لا يقاوم.",
     descriptionEn: "For happy occasions, we offer tortes and cakes with irresistible taste and designs."
   },
@@ -417,7 +417,7 @@ export const categories = [
     id: "gateaux",
     nameAr: "جاتوه",
     nameEn: "Gateaux",
-    image: "/assets/offers/offer-gateau-lux.png",
+    image: "/assets/products/chocolate_cake.jpg",
     descriptionAr: "تشكيلة من الجاتوه الطازج والمميز.",
     descriptionEn: "A selection of fresh and distinctive gateaux."
   },
@@ -425,7 +425,7 @@ export const categories = [
     id: "ice-cream",
     nameAr: "آيس كريم",
     nameEn: "Ice Cream",
-    image: "/assets/gallery/store-dessert-counter.png",
+    image: "/assets/products/strawberry_cheesecake.jpg",
     descriptionAr: "آيس كريم طبيعي بنكهات غنية ومنعشة.",
     descriptionEn: "Natural ice cream with rich and refreshing flavors."
   },
@@ -433,7 +433,7 @@ export const categories = [
     id: "coffee-and-drinks",
     nameAr: "قهوة ومشروبات",
     nameEn: "Coffee & Drinks",
-    image: "/assets/gallery/store-dessert-counter.png",
+    image: "/assets/products/hazelnut_basbousa.jpg",
     descriptionAr: "استمتع بقهوتك المفضلة مع الحلوى.",
     descriptionEn: "Enjoy your favorite coffee with dessert."
   },
@@ -441,7 +441,7 @@ export const categories = [
     id: "occasions-and-gifts",
     nameAr: "مناسبات وهدايا",
     nameEn: "Occasions & Gifts",
-    image: "/assets/gallery/store-dessert-counter.png",
+    image: "/assets/products/mixed_baklava.jpg",
     descriptionAr: "تجهيز هدايا وحلويات لكل المناسبات السعيدة.",
     descriptionEn: "Preparation of gifts and sweets for all happy occasions."
   }
