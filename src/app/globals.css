@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-teal: #084A58;
+  --color-brand-teal-deep: #053641;
+  --color-brand-teal-dark: #032933;
+  --color-brand-cream: #F3E6D9;
+  --color-brand-ivory: #FFF9F2;
+  --color-brand-warm-white: #FCF6EE;
+  --color-brand-gold: #C78A2C;
+  --color-brand-gold-light: #E1B65E;
+  --color-brand-chocolate: #572A18;
+  --color-brand-berry: #C94A64;
+  --color-text-dark: #12333A;
+  --color-text-muted: #66777A;
+  
+  --font-arabic-display: "Aref Ruqaa", serif;
+  --font-arabic-body: "Alexandria", sans-serif;
+  --font-english-display: "Cormorant Garamond", serif;
+  --font-english-body: "Inter", sans-serif;
+  
+  --animate-marquee: marquee 40s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
+}
+
+@layer base {
+  :root {
+    --brand-teal: #084A58;
+    --brand-teal-deep: #053641;
+    --brand-teal-dark: #032933;
+    --brand-cream: #F3E6D9;
+    --brand-ivory: #FFF9F2;
+    --brand-warm-white: #FCF6EE;
+    --brand-gold: #C78A2C;
+    --brand-gold-light: #E1B65E;
+    --brand-chocolate: #572A18;
+    --brand-berry: #C94A64;
+    --text-dark: #12333A;
+    --text-muted: #66777A;
+    --border-soft: rgba(8, 74, 88, 0.14);
+  }
+
+  body {
+    background-color: var(--brand-ivory);
+    color: var(--text-dark);
+  }
+
+  /* RTL support for fonts */
+  html[dir="rtl"] {
+    font-family: var(--font-arabic-body);
+  }
+  
+  html[dir="ltr"] {
+    font-family: var(--font-english-body);
+  }
+
+  html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] h4, html[dir="rtl"] h5, html[dir="rtl"] h6, html[dir="rtl"] .font-display {
+    font-family: var(--font-arabic-display);
+  }
+
+  html[dir="ltr"] h1, html[dir="ltr"] h2, html[dir="ltr"] h3, html[dir="ltr"] h4, html[dir="ltr"] h5, html[dir="ltr"] h6, html[dir="ltr"] .font-display {
+    font-family: var(--font-english-display);
+  }
+}
+
+@layer components {
+  .container-boxed {
+    @apply mx-auto w-full max-w-[1440px] px-4 md:px-8 lg:px-12;
+  }
+  
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.04)];
+  }
+
+  .card-chasing-border::before,
+  .card-chasing-border::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    z-index: 20;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 3px var(--brand-teal);
+    border-radius: 16px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .group:hover.card-chasing-border::before,
+  .group:hover.card-chasing-border::after {
+    opacity: 1;
+    animation: clipMe 4s linear infinite;
+  }
+
+  .group:hover.card-chasing-border::before {
+    animation-delay: -2s;
+  }
+}
+
+@keyframes clipMe {
+  0%, 100% { clip-path: inset(0 0 calc(100% - 3px) 0 round 16px); }
+  25% { clip-path: inset(0 calc(100% - 3px) 0 0 round 16px); }
+  50% { clip-path: inset(calc(100% - 3px) 0 0 0 round 16px); }
+  75% { clip-path: inset(0 0 0 calc(100% - 3px) round 16px); }
+}
+
+@layer components {
+  .animated-cart-btn {
+    --background: var(--brand-teal);
+    --text: #fff;
+    --cart: #fff;
+    --tick: var(--background);
+    position: relative;
+    border: none;
+    background: none;
+    padding: 10px 24px;
+    border-radius: 8px;
+    -webkit-appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+    overflow: hidden;
+    cursor: pointer;
+    text-align: center;
+    color: var(--text);
+    background: var(--background);
+    transform: scale(var(--scale, 1));
+    transition: transform .4s cubic-bezier(.36, 1.01, .32, 1.27);
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .animated-cart-btn:active {
+    --scale: .95;
+  }
+
+  .animated-cart-btn span {
+    font-size: 14px;
+    font-weight: 600;
+    display: block;
+    position: relative;
+    line-height: 24px;
+    transform: translateY(var(--span-y, 0));
+    transition: transform .7s ease;
+  }
+
+  .animated-cart-btn span::before,
+  .animated-cart-btn span::after {
+    content: '';
+    width: var(--w, 2px);
+    height: var(--h, 14px);
+    border-radius: 1px;
+    position: absolute;
+    left: var(--l, 2px);
+    top: var(--t, 5px);
+    background: currentColor;
+    transform: scale(.75) rotate(var(--icon-r, 0deg)) translateY(var(--icon-y, 0));
+    transition: transform .65s ease .05s;
+  }
+
+  .animated-cart-btn span::after {
+    --w: 14px;
+    --h: 2px;
+    --l: -4px;
+    --t: 11px;
+  }
+
+  /* Right-to-Left adaptations for the plus icon positioning */
+  html[dir="rtl"] .animated-cart-btn span::before {
+    left: auto;
+    right: var(--l, 2px);
+  }
+  html[dir="rtl"] .animated-cart-btn span::after {
+    left: auto;
+    right: var(--l, -4px);
+  }
+
+  .animated-cart-btn .cart {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin: -13px 0 0 -18px;
+    transform-origin: 12px 23px;
+    transform: translateX(-120px) rotate(-18deg);
+  }
+
+  .animated-cart-btn .cart::before,
+  .animated-cart-btn .cart::after {
+    content: '';
+    position: absolute;
+  }
+
+  .animated-cart-btn .cart::before {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px var(--cart);
+    bottom: 0;
+    left: 9px;
+    filter: drop-shadow(11px 0 0 var(--cart));
+  }
+
+  .animated-cart-btn .cart::after {
+    width: 16px;
+    height: 9px;
+    background: var(--cart);
+    left: 9px;
+    bottom: 7px;
+    transform-origin: 50% 100%;
+    transform: perspective(4px) rotateX(-6deg) scaleY(var(--fill, 0));
+    transition: transform 1.2s ease var(--fill-d);
+  }
+
+  .animated-cart-btn .cart svg {
+    z-index: 1;
+    width: 36px;
+    height: 26px;
+    display: block;
+    position: relative;
+    fill: none;
+    stroke: var(--cart);
+    stroke-width: 2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .animated-cart-btn .cart svg polyline:last-child {
+    stroke: var(--tick);
+    stroke-dasharray: 10px;
+    stroke-dashoffset: var(--offset, 10px);
+    transition: stroke-dashoffset .4s ease var(--offset-d);
+  }
+
+  .animated-cart-btn.loading {
+    --scale: .95;
+    --span-y: -36px;
+    --icon-r: 180deg;
+    --fill: 1;
+    --fill-d: .8s;
+    --offset: 0;
+    --offset-d: 1.73s;
+    pointer-events: none;
+  }
+
+  .animated-cart-btn.loading .cart {
+    animation: cart 3.4s linear forwards .2s;
+  }
+
+  @keyframes cart {
+    12.5% { transform: translateX(-60px) rotate(-18deg); }
+    25%, 45%, 55%, 75% { transform: none; }
+    50% { transform: scale(.9); }
+    44%, 56% { transform-origin: 12px 23px; }
+    45%, 55% { transform-origin: 50% 50%; }
+    87.5% { transform: translateX(70px) rotate(-18deg); }
+    100% { transform: translateX(140px) rotate(-18deg); }
+  }
+}
