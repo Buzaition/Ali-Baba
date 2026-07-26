@@ -1,42 +1,43 @@
-# Ali Baba Pastry (حلواني علي بابا)
+# Ali Baba Pastry 🥮
 
-A premium, bilingual e-commerce and catalog web application for Ali Baba Pastry, offering luxury Eastern and Western sweets, gateaux, tortes, and more. 
+A luxurious, high-performance e-commerce and portfolio website for Ali Baba Pastry, built with modern web technologies to deliver an exceptional user experience. 
 
-Built with modern web technologies, this platform features a luxurious UI, fluid animations, dynamic product filtering, a shopping cart, and a seamless WhatsApp-based checkout experience.
+The platform supports bilingual content (Arabic & English), a dynamic shopping cart, seamless WhatsApp order integration, and premium animations.
 
-## Features
+## ✨ Features
 
-- **Bilingual Support (i18n):** Fully localized in Arabic (RTL) and English (LTR).
-- **Premium Design:** Luxury-themed UI with custom teal and gold color palettes, dynamic glassmorphism, and responsive CSS grid layouts.
-- **Dynamic Menu & Cart:** 
-  - Sophisticated product filtering and sorting capabilities.
-  - Interactive product cards with dynamic animated cart buttons.
-  - Global cart state management with real-time updates.
-- **WhatsApp Integration:** Auto-generates detailed, structured orders and sends them directly via WhatsApp.
-- **Modern Animations:** Utilizes Framer Motion and custom Tailwind keyframes for smooth page transitions, scrolling marquees, and splash screens.
+- **🌍 Internationalization (i18n):** Full support for Arabic (RTL) and English (LTR) locales.
+- **🛒 Dynamic Cart System:** Add to cart, adjust quantities, and manage orders with a beautiful sliding drawer and dedicated cart flows.
+- **📱 WhatsApp Integration:** Automatically generates a detailed order summary and redirects users to WhatsApp for seamless checkout.
+- **🎨 Premium UI/UX:** Built with Tailwind CSS and Framer Motion for buttery-smooth animations, glassmorphism effects, and luxury design aesthetics.
+- **⚡ Next.js App Router:** Utilizing the latest Next.js 15 capabilities for optimal performance and SEO.
 
-## Tech Stack
+## 🛠️ Tech Stack
 
-- **Framework:** [Next.js](https://nextjs.org/) (App Router)
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+- **Framework:** [Next.js](https://nextjs.org/) (App Router, React 19)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
+- **State Management:** [Zustand](https://zustand-demo.pmnd.rs/)
 - **Animations:** [Framer Motion](https://www.framer.com/motion/)
-- **State Management:** [Zustand](https://docs.pmnd.rs/zustand/getting-started/introduction)
-- **Form Validation:** [React Hook Form](https://react-hook-form.com/) & [Zod](https://zod.dev/)
+- **Form Handling:** React Hook Form + Zod
+- **Icons:** Lucide React
 
-## Getting Started
+## 🚀 Getting Started
 
-First, install dependencies:
-```bash
-npm install
-```
+First, run the development server:
 
-Then, run the development server:
 ```bash
 npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
+
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## Development
+## 👨‍💻 Credits & Attribution
 
-**Developed by:** ICC - You imagine, we build
-**Co-developed by:** Eng. Abuzaid Saad
+**Developed by ICC - You imagine, we build**  
+*and also developed by Eng. Abuzaid Saad*
